@@ -2,7 +2,7 @@ import streamlit as st
 
 def calcular_conversao(valor, taxa_origem, taxa_destino):
     valor_em_brl = valor * taxa_origem
-    return valor_em_brl / taxa_destino
+    return (valor_em_brl / taxa_destino) + 1
 
 def renderizar_conversor(df):
     st.divider()
