@@ -1,4 +1,4 @@
-name: Continuous Integration
+name: CI/CD Pipeline
 
 on:
   push:
@@ -14,7 +14,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      
       - name: Checkout Code
         uses: actions/checkout@v4
 
@@ -28,7 +27,20 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install flake8 pytest-cov # Instalando dependências extras para a CI
 
-      - name: Run tests with pytest
+      - name: Lint with Flake8
         run: |
-          PYTHONPATH=. pytest
+          # Para a build se houver erros de sintaxe ou variáveis indefinidas
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          # Alertas menos críticos (tamanho da linha) não quebram a build (--exit-zero)
+          flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+
+      - name: Run tests and Coverage
+        run: |
+          # Verifica o quanto da pasta 'utils' está sendo testada
+          PYTHONPATH=. pytest --cov=utils tests/
+
+      - name: Build Docker Image
+        run: |
+          docker build -t app-cotacoes:latest .
