@@ -1,7 +1,7 @@
 # Introdução ao CI/CD: Automatizando o Trabalho Chato
 
 ## Atenção
-Este vídeo também ajuda a entender melhor os conceitos deste repositório e serve de apoio para por em prática os conceitos aqui apresentados: https://youtu.be/Ycz8WD-moaU 
+Este vídeo também ajuda a entender melhor os conceitos deste repositório e serve de apoio para por em prática os conceitos aqui apresentados: https://youtu.be/bbl9tQRTsaY
 Bem-vindo(a) ao repositório de CI/CD do nosso projeto de extensão! 
 
 CI/CD, ou Continuous Integration/Continuous Delivery, é um conceito que foi criado para melhorar o processo de desenvolvimento e entrega de projetos de software. 
